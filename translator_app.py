@@ -43,7 +43,7 @@ HTML_PAGE = """
 </head>
 <body>
   <div class="header">
-    <h1>KAMALI TWO-WAY VOICE TRANSLATOR</h1>
+    <h1>KAMALI TWO-WAY VOICE TRANSLATOR v2.0 v2.0 v2.0 v2.0</h1>
     <p>Farsi • English • German • Spanish</p>
   </div>
 
@@ -229,6 +229,17 @@ function speakOutput() {
     document.getElementById("statusMsg").innerText = "Tap 'Speak Again' to listen";
   });
 }
+</script>
+
+<script>
+function _applyRtlDirs(){
+  const a=document.getElementById('langA'), b=document.getElementById('langB');
+  const inp=document.querySelector('textarea, #inText'), out=document.getElementById('outText');
+  if(a && inp){ const r=(a.value==='fa'); inp.dir=r?'rtl':'ltr'; inp.style.textAlign=r?'right':'left'; }
+  if(b && out){ const r=(b.value==='fa'); out.dir=r?'rtl':'ltr'; out.style.textAlign=r?'right':'left'; out.style.fontSize=r?'1.2rem':'1.05rem'; }
+}
+document.addEventListener('change', _applyRtlDirs);
+setInterval(_applyRtlDirs, 400);
 </script>
 </body>
 </html>
